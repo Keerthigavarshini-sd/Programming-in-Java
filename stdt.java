@@ -10,11 +10,9 @@ class stdt {
         show(this);
     }
     
-}
-public class Main {
-    public static void main(String[] args) {
+
+public static void main(String[] args) {
         stdt s1 = new stdt();
         s1.calldisplay();
-    } 
+} 
 }
-
