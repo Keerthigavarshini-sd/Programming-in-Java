@@ -1,16 +1,69 @@
-public class Payment {
-    void pay(String mode, double amount){
-        System.out.println("Paying :" +amount+ " via " +mode);
+class Payment {
+    double amount;
+
+    Payment(double amount) {
+        this.amount = amount;
     }
 
-static class Upipayment extends Payment{
-    @Override 
-    void pay(String mode, double amount){
-        System.out.println("Zero-free UPI " + amount + mode);
+    void processPayment() {
+        System.out.println("Payment");
+    }
+
+
+static class UPIPayment extends Payment {
+    UPIPayment(double amount) {
+        super(amount);
+    }
+
+    @Override
+    void processPayment() {
+        System.out.println("UPI Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using UPI");
     }
 }
-public static void main(String[] args){
-    Payment p = new Upipayment();
-    p.pay("Gpay",1200.30);
+
+static class CreditCardPayment extends Payment {
+    CreditCardPayment(double amount) {
+        super(amount);
+    }
+
+    @Override
+    void processPayment() {
+        System.out.println("Credit Card Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using Credit Card");
+    }
 }
+
+static class CashPayment extends Payment {
+    CashPayment(double amount) {
+        super(amount);
+    }
+
+    @Override
+    void processPayment() {
+        System.out.println("Cash Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using Cash");
+    }
+}
+
+    public static void main(String[] args) {
+
+        Payment p;
+
+        p = new UPIPayment(1500);
+        p.processPayment();
+
+        System.out.println();
+
+        p = new CreditCardPayment(2500);
+        p.processPayment();
+
+        System.out.println();
+
+        p = new CashPayment(500);
+        p.processPayment();
+    }
 }
